@@ -1,0 +1,117 @@
+using System;
+
+namespace oop
+{
+    public interface IDrivable
+    {
+        void Drive();
+    }
+    public abstract class Vehicle
+    {
+        protected string brand;
+        protected string model;
+        protected int year;
+        public Vehicle(string brand, string model, int year)
+        {
+            Brand = brand;
+            Model = model;
+            Year = year;
+        }
+        public string Brand
+        {
+            get => brand;
+            set => brand = value;
+        }
+        public string Model
+        {
+            get => model;
+            set => model = value;
+        }
+        public int Year
+        {
+            get => year;
+            set => year = value;
+        }
+        public abstract void StartEngine();
+        public virtual string GetInfo()
+        {
+            return $"Марка: {Brand}, Модель: {Model}, Год выпуска: {Year}";
+        }
+    }
+    public class Car : Vehicle, IDrivable
+    {
+        private int numberOfDoors;
+        public Car(string brand, string model, int year, int numberOfDoors)
+            : base(brand, model, year)
+        {
+            NumberOfDoors = numberOfDoors;
+        }
+        public int NumberOfDoors
+        {
+            get => numberOfDoors;
+            set => numberOfDoors = value;
+        }
+        public override void StartEngine()
+        {
+            Console.WriteLine($"Двигатель автомобиля {Brand} {Model} заведён.");
+        }
+        public override string GetInfo()
+        {
+            return base.GetInfo() + $", Количество дверей: {NumberOfDoors}";
+        }
+        public void Drive()
+        {
+            Console.WriteLine($"Автомобиль {Brand} {Model} летит боком по Владивостоку.");
+        }
+    }
+    public class Motorcycle : Vehicle, IDrivable
+    {
+        private bool hasSidecar;
+        public Motorcycle(string brand, string model, int year, bool hasSidecar)
+            : base(brand, model, year)
+        {
+            HasSidecar = hasSidecar;
+        }
+        public bool HasSidecar
+        {
+            get => hasSidecar;
+            set => hasSidecar = value;
+        }
+        public override void StartEngine()
+        {
+            Console.WriteLine($"Двигатель мотоцикла {Brand} {Model} заведён.");
+        }
+        public override string GetInfo()
+        {
+            string sidecarInfo = HasSidecar ? "есть" : "нет";
+            return base.GetInfo() + $", Наличие коляски: {sidecarInfo}";
+        }
+        public void Drive()
+        {
+            Console.WriteLine($"Мотоцикл {Brand} {Model} едет 200+ в междурядье5.");
+        }
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Vehicle> vehicles = new List<Vehicle>
+            {
+                new Car("Toyota", "Chaser", 1998, 4),
+                new Car("Nissan", "GTR R34", 1999, 2),
+                new Motorcycle("Kawasaki", "Ninjia H2R", 2026, false),
+                new Motorcycle("KTM", "1290 Super Duke R", 2026, false)
+            };
+            foreach (Vehicle vehicle in vehicles)
+            {
+                Console.WriteLine(vehicle.GetInfo());
+                vehicle.StartEngine();
+                if (vehicle is IDrivable drivable)
+                {
+                    drivable.Drive();
+                }
+                Console.WriteLine(new string('-', 80));
+            }
+        }
+    }
+}
